@@ -4,65 +4,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asal's Page</title>
+
+    <title>Asal | Personal Profile</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #f0f8ff;
-            /* رنگ پس‌زمینه آبی خیلی ملایم */
+            background: linear-gradient(135deg, #e0f2fe, #f5eaff);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
 
         .card {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+
+            background-color: #ffffff;
+            padding: 45px 35px;
+
+            border-radius: 24px;
             text-align: center;
-            border-top: 5px solid #3498db;
+
+            box-shadow: 0 15px 40px rgba(44, 62, 80, 0.12);
+
+            border: 1px solid #e8eaf6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(44, 62, 80, 0.18);
+        }
+
+        .profile-icon {
+            width: 85px;
+            height: 85px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #e8eaff;
+            color: #6366f1;
+
+            border-radius: 50%;
+            font-size: 35px;
+            font-weight: bold;
         }
 
         h1 {
-            color: #2c3e50;
-            margin-bottom: 20px;
+            color: #273469;
+            font-size: 28px;
+            margin-bottom: 12px;
         }
 
-        /* این همون بخشی هست که متن اصلی دوستت رو نشون میده */
+        .description {
+            color: #8490a5;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
         .asal-text {
-            font-size: 1.5rem;
-            color: #e74c3c;
-            font-weight: bold;
-            background: #fdf2f2;
-            padding: 10px 20px;
-            border-radius: 10px;
             display: inline-block;
-            margin: 15px 0;
+
+            background: #fff0f3;
+            color: #e05272;
+
+            padding: 13px 35px;
+            border-radius: 12px;
+
+            font-size: 24px;
+            font-weight: bold;
+
+            margin: 10px 0;
+            border: 1px solid #ffdce5;
         }
 
-        p.edited-by {
-            color: #7f8c8d;
-            font-style: italic;
-            font-size: 0.9rem;
-            margin-top: 20px;
+        .edited-by {
+            color: #8b93a7;
+            font-size: 13px;
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="card">
-        <h1>Asal's Profile</h1>
 
-        <!-- متن اصلی دوستت -->
-        <div class="asal-text">
-            <p> asal </p>
+    <div class="card">
+
+        <div class="profile-icon">
+            A
         </div>
 
-        <p class="edited-by">This page was styled by Aida 👋</p>
+        <h1>Asal's Profile</h1>
+
+        <p class="description">
+            Welcome to my personal page
+        </p>
+
+        <div class="asal-text">
+            <p>asal</p>
+        </div>
+
+        <p class="edited-by">
+            Designed and styled by Aida
+        </p>
+
     </div>
+
 </body>
 
 </html>
