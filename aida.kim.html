@@ -184,6 +184,8 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
         }
 
         .book-card::before {
@@ -225,6 +227,88 @@
             font-size: 14px;
         }
 
+        .book-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .book-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .book-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .new-arrivals {
+            max-width: 1000px;
+            margin: 0 auto 70px;
+            padding: 45px 25px;
+            background: #fff;
+            border: 1px solid #e0d0ff;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(80, 48, 130, 0.08);
+        }
+
+        .new-arrivals h2 {
+            color: #4a2d7a;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .new-arrivals>p {
+            color: #6b5f80;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .arrival-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .arrival-item {
+            padding: 25px 20px;
+            background: linear-gradient(145deg, #f7f4ff, #eae2fa);
+            border-radius: 16px;
+            border: 1px solid #d9c9f5;
+            transition: transform 0.3s ease;
+        }
+
+        .arrival-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .arrival-item span {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .arrival-item h3 {
+            color: #4a2d7a;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .arrival-item p {
+            color: #6b5f80;
+            font-size: 13px;
+        }
+
         main {
             max-width: 1000px;
             margin: 0 auto 70px;
@@ -252,10 +336,60 @@
         footer {
             background: linear-gradient(135deg, #1e1235, #4a2d7a);
             color: #e2d9f3;
-            text-align: center;
-            padding: 30px 15px;
+            padding: 50px 8% 0;
             font-size: 14px;
             border-top: 3px solid var(--purple-soft);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            color: var(--purple-glow);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            color: #c9b8e8;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            color: var(--purple-glow);
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a,
+        .footer-social a {
+            display: block;
+            color: #d9c9f5;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-social a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(183, 156, 240, 0.2);
+            font-size: 12px;
+            color: #b79cf0;
         }
 
         @media (max-width: 600px) {
@@ -280,6 +414,12 @@
             .intro h2,
             .books h2 {
                 font-size: 25px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
             }
         }
     </style>
@@ -342,6 +482,25 @@
         </div>
     </section>
 
+    <section class="new-arrivals">
+        <h2>New Arrivals</h2>
+        <p>Fresh off Crunchy's shelf — the latest odd books to land in our library.</p>
+
+        <div class="arrival-list">
+            <div class="arrival-item">
+                <span>📕</span>
+                <h3>The Whispering Shelf</h3>
+                <p>A book that reads you back.</p>
+            </div>
+
+            <div class="arrival-item">
+                <span>📗</span>
+                <h3>Letters from Nowhere</h3>
+                <p>Correspondence with a place that doesn't exist.</p>
+            </div>
+        </div>
+    </section>
+
     <main id="about">
         <h2>Asal's Page</h2>
 
@@ -353,10 +512,31 @@
     </main>
 
     <footer id="contact">
-        <p>
-            &copy; 2026 Crunchy & The Odd Books.
-            All rights reserved.
-        </p>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Crunchy & The Odd Books</h3>
+                <p>Rare stories, unusual discoveries, and a little bit of magic.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#">Home</a>
+                <a href="#books">Rare Books</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Crunchy</h4>
+                <a href="#">📧 Email</a>
+                <a href="#">📱 Instagram</a>
+                <a href="#">🐦 Twitter</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 Crunchy & The Odd Books. All rights reserved.
+        </div>
     </footer>
 
 </body>
