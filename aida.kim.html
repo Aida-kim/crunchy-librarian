@@ -175,33 +175,53 @@
         }
 
         .book-card {
-            background: #fff;
+            background: linear-gradient(145deg, #ffffff, #f5f0ff);
             padding: 30px 20px;
-            border-radius: 15px;
+            border-radius: 18px;
             text-align: center;
-            border: 1px solid #e8ddfa;
-            box-shadow: 0 5px 20px rgba(80, 48, 130, 0.06);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e0d0ff;
+            box-shadow: 0 8px 25px rgba(80, 48, 130, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #7c5cbf, #b79cf0);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .book-card:hover::before {
+            transform: scaleX(1);
         }
 
         .book-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 12px 25px rgba(80, 48, 130, 0.14);
+            transform: translateY(-10px);
+            box-shadow: 0 18px 40px rgba(80, 48, 130, 0.2);
+            border-color: #b79cf0;
         }
 
         .book-icon {
-            font-size: 42px;
+            font-size: 46px;
             margin-bottom: 15px;
+            filter: drop-shadow(0 4px 10px rgba(124, 92, 191, 0.3));
         }
 
         .book-card h3 {
-            color: #6741a5;
+            color: #4a2d7a;
             font-size: 19px;
             margin-bottom: 10px;
         }
 
         .book-card p {
-            color: #77718b;
+            color: #6b5f80;
             font-size: 14px;
         }
 
